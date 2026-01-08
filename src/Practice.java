@@ -1,3 +1,4 @@
+import java.security.Key;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
@@ -5,8 +6,8 @@ import java.util.Map;
 
 public class Practice {
 
-  // Time Complexity:
-  // Space Complexity: 
+  // Time Complexity: O(n)
+  // Space Complexity: O(n)
   public static List<Integer> findEvens(int[] array) {
     List<Integer> evens = new ArrayList<>();
     for (int num : array) {
@@ -17,8 +18,8 @@ public class Practice {
     return evens;
   }
 
-  // Time Complexity:
-  // Space Complexity: 
+  // Time Complexity: O(n)
+  // Space Complexity: O(n)
   public static int sumDiagonal(int[][] matrix) {
     int sum = 0;
     for (int i = 0; i < matrix.length; i++) {
@@ -28,8 +29,8 @@ public class Practice {
   }
   
 
-  // Time Complexity: 
-  // Space Complexity: 
+  // Time Complexity: O(n)
+  // Space Complexity: O(n^2)
   // Does the 'T' look confusing? Consider refreshing on generic methods
   // We'll revisit generics as a class later
   public static <T> Map<T, Integer> countFrequencies(T[] array) {
@@ -40,8 +41,8 @@ public class Practice {
     return frequencies;
   }
 
-  // Time Complexity: 
-  // Space Complexity: 
+  // Time Complexity: O(n^2)
+  // Space Complexity: O(n^2)
   public static List<Integer> evensToSquare(int n) {
     List<Integer> evens = new ArrayList<>();
     for(int i = 0; i <= n*n; i+=2) {
@@ -68,7 +69,33 @@ public class Practice {
   public static int mostCommonTimeEfficient(int[] nums) {
     // TODO: Complete this method with an implementation that runs
     // in O(n) time. n = nums.size()
-    return -1;
+    // create a hashmap
+    if (nums.length == 0) {
+      return 0;
+    }
+    HashMap<Integer, Integer> frequencies = new HashMap<>();
+
+    // loop over nums
+    for (int val : nums) {
+      // add into keys and values
+      frequencies.put(val, frequencies.getOrDefault(val, 0) + 1);
+    }
+    int max = 0;
+    int highestkey = nums[0];
+    for (Map.Entry<Integer, Integer> entry : frequencies.entrySet()) {
+      if (entry.getValue() > max) {
+        max = entry.getValue();
+        highestkey = entry.getKey();
+      }
+    }
+    return highestkey;
+  }
+
+  public static void main(String[] args) {
+    int[] arr = {1, 2, 2, 3, 3, 3, 2};
+    System.out.println(mostCommonSpaceEfficient(arr));
+    System.out.println(mostCommonTimeEfficient(arr));
+
   }
 
   /**
@@ -89,6 +116,44 @@ public class Practice {
   public static int mostCommonSpaceEfficient(int[] nums) {
     // TODO: Complete this method with an implementation that runs
     // in O(1) space.
-    return -1;
+    int largestnumber = 0;
+    int highestfrequencies = 0;
+    int highestfrequenciesnumber = 0;
+
+    // loop nums array to find the highest number
+    for (int num : nums) {
+      //if the current number is higher than highest number
+      if (num > largestnumber) {
+        // store the number in highestnumber
+        largestnumber = num;
+      }
+    }
+    // loop from 0 to the highest number
+    for (int i = 0; i <= largestnumber; i++) {
+      //store the current interation in current1 (throughout this loop, we are going to see how many time current1 will appear)
+      int current1 = i;
+      int highestcurrentfrequencies = 0;
+      //loop nums array again
+      for (int num : nums) {
+        //if the current1 mathces with the current num number.
+        if (current1 == num) {
+          //increment one into highestcurrentfrequencies
+          highestcurrentfrequencies += 1;
+          //if highestcurrentfrequencies is greater than highestfrequencies
+          if (highestcurrentfrequencies > highestfrequencies) {
+            // set highestfrequencies to highestcurrentfrequencies
+            highestfrequencies = highestcurrentfrequencies;
+            // set highestfrequenciesnumber to current num
+            highestfrequenciesnumber = num;
+          }
+        }
+      }
+      // System.out.println(highestcurrentfrequencies);
+      
+    }
+    // System.out.println(highestfrequencies);
+    // System.out.println(highestfrequencies);
+    //return highest frequenciesnumber
+    return highestfrequenciesnumber;
   }
 }
